@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+:where(a:any-link, button, input, summary, [tabindex="0"]):focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Native <details> accordion with custom chevron and progressive smooth height animation */
+.order-items-details > summary {
+  list-style: none;
+}
+
+.order-items-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.order-items-details > summary .details-chevron {
+  transition: rotate 0.2s ease;
+  rotate: 0deg;
+}
+
+.order-items-details[open] > summary .details-chevron {
+  rotate: 180deg;
+}
+
+.order-items-details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.order-items-details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .order-items-details::details-content {
+    transition: block-size 0.25s ease-in-out, content-visibility 0.25s ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* Dropzone focus ring when hidden file input receives keyboard focus */
+.dropzone-label:has(input:focus-visible) {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Custom styled <progress> element */
+.upload-progress {
+  appearance: none;
+  border: 0 solid;
+  inline-size: 100%;
+  block-size: 0.375rem;
+  border-radius: 1e5px;
+  overflow: clip;
+  background: #dbeafe;
+  container-type: inline-size;
+  --progress-bar-indeterminate-size: 35%;
+  --progress-bar-indeterminate-animation-duration: 1.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .upload-progress {
+    --progress-bar-indeterminate-animation-duration: 10s;
+  }
+
+  .order-items-details > summary .details-chevron {
+    transition-duration: 0.01ms;
+  }
+}
+
+.upload-progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+.upload-progress::-webkit-progress-value {
+  background: #2563eb;
+  border-radius: 1e5px;
+  transition: inline-size 0.25s ease;
+}
+
+.upload-progress::-moz-progress-bar {
+  background: #2563eb;
+  border-radius: 1e5px;
+  transition: inline-size 0.25s ease;
+}
+
+.upload-progress:indeterminate::-webkit-progress-value {
+  animation: progress-indeterminate var(--progress-bar-indeterminate-animation-duration) infinite linear;
+}
+
+.upload-progress:indeterminate::-moz-progress-bar {
+  animation: progress-indeterminate var(--progress-bar-indeterminate-animation-duration) infinite linear;
+}
+
+@keyframes progress-indeterminate {
+  from,
+  to {
+    inline-size: var(--progress-bar-indeterminate-size);
+    margin-right: auto;
+  }
+  from {
+    translate: -100%;
+  }
+  to {
+    translate: 100cqi;
+  }
+}
